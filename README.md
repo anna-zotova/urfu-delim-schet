@@ -92,3 +92,12 @@ python -m unittest discover -s tests -v
 ```
 
 Для проверки файлов, в том числе перед первым коммитом, выполните `gitleaks dir --redact .`. После появления коммитов историю проверяет та же команда, что в CI: `gitleaks git --redact --verbose --no-banner --log-opts=HEAD .`.
+
+### Примеры запусков GitHub Actions
+
+| Ветка | Что проверили | Результат |
+|---|---|---|
+| `main` | Ruff, 21 тест и Gitleaks | [Успех за 21 с](https://github.com/anna-zotova/urfu-delim-schet/actions/runs/48969189417) |
+| `demo/broken-build` | Увеличили лимит с 9 до 10 цифр, и программа приняла недопустимую сумму | [Упал test_amount_above_maximum](https://github.com/anna-zotova/urfu-delim-schet/actions/runs/48969221258) |
+| `demo/broken-build` | Вернули лимит в 9 цифр | [Все проверки прошли](https://github.com/anna-zotova/urfu-delim-schet/actions/runs/48969280277) |
+| `demo/secret-leak` | В отдельной ветке добавили вымышленный токен в `demo.env` | [Gitleaks нашёл совпадение по правилу telegram-bot-api-token](https://github.com/anna-zotova/urfu-delim-schet/actions/runs/48969221110) |
