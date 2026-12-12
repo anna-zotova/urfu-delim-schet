@@ -6,7 +6,7 @@ import re
 import sys
 
 AMOUNT = re.compile(r'(-?)([0-9]+)(?:[.,]([0-9]+))?')
-MAX_RUBLE_DIGITS = 10  # до 999 999 999.99: больше — опечатка, а не общий счёт
+MAX_RUBLE_DIGITS = 9  # до 999 999 999.99: больше — опечатка, а не общий счёт
 
 
 class InputError(ValueError):
